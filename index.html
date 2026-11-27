@@ -2,77 +2,246 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Website</title>
+    <title>Michael Xie | Data Analyst</title>
+    <meta name="description" content="Michael Xie is a data analyst in New York working with Python, SQL, Power BI, and JavaScript. Projects, resume, and contact.">
+    <meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+
+    <!-- Link previews (iMessage, Slack, LinkedIn) -->
+    <meta property="og:title" content="Michael Xie | Data Analyst">
+    <meta property="og:description" content="Data analyst in New York. Python, SQL, Power BI, and a published Chrome extension.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://michaelxie1.github.io/">
+    <meta property="og:image" content="https://michaelxie1.github.io/images/og-preview.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='white' text-anchor='middle'%3EMX%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <!-- Load an icon library to show a hamburger menu (bars) on small screens -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <!-- Apply saved theme before paint to avoid a flash -->
+    <script>
+        try {
+            var t = localStorage.getItem("theme");
+            if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+    </script>
 </head>
 <body>
-    <div>
-        <header>
-           
-            <div class="header-content">
-                <h1>Welcome to My Website!</h1>
-                <p>Discover My Portfolio</p>
-            </div>
-        </header>
-        <div id="slideshow-container">
-            <ul>
-                <li class="active">
-                    <a href="https://drive.google.com/file/d/1bHy_IXk6MAQnboRh3Zg99TFNO824xFwl/view?usp=sharing">
-                        <img src="images/resume_preview.png" alt="Resume Preview" class="small-image">
-                        <div class="image-description">Resume</div>
-                    </a>
-                </li>
-                <li>
-                    <a href="https://chromewebstore.google.com/detail/caption-translator-for-yo/lopdioikgckpfekchjocojmmmejgngnb">
-                        <img src="images/before_and_after.png" alt="Language Converter Extension Preview" class="small-image">
-                        <div class="image-description">Language Converter Extension</div>
-                    </a>
-                </li>
-                <li>
-                    <a href="https://github.com/michaelxie1/Credit_Risk_Analysis">
-                        <img src="images/credit_risk_analysis_preview.png" alt="Credit Risk Analysis Preview" class="small-image">
-                        <div class="image-description">Credit_Risk_Analysis Project</div>
-                    </a>
-                </li>
-                <li>
-                    <a href="https://github.com/michaelxie1/Mapping_Earthquakes">
-                        <img src="images/mapping_earthquakes_preview.png" alt="Mapping Earthquakes Preview" class="small-image">
-                        <div class="image-description">Mapping_Earthquakes Project</div>
-                    </a>
-                </li>
-                <li>
-                    <a href="https://github.com/michaelxie1/bikesharing">
-                        <img src="images/bikesharing_preview.png" alt="Bikesharing Preview" class="small-image">
-                        <div class="image-description">bikeSharing Project</div>
-                    </a>
-                </li>
-            </ul>
-        </div>
-        <div class="button-container">
-            <button id="prevBtn" class="custom-button">Previous</button>
-            <button id="nextBtn" class="custom-button">Next</button>
-        </div>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-        <!-- Contact Me Section -->
-        <div id="contact">
-            <h2>Contact Me</h2>
-            <p>Feel free to reach out for any inquiries or opportunities!</p>
-            
-            <!-- Display Email -->
-            <p>Email: <a href="mailto:michael.xie410@gmail.com">michael.xie410@gmail.com</a></p>
+    <div class="scroll-progress" aria-hidden="true"></div>
 
-            <p><a href="/privacy/caption-translator/">Caption Translator Privacy Policy</a></p>
-            
-            <!-- LinkedIn Button -->
-            <a href="https://www.linkedin.com/in/michaelxie0/" target="_blank">
-                <img src="linkedin_logo.png" alt="LinkedIn" class="linkedin-button">
+    <header class="nav" id="top">
+        <div class="nav-inner">
+            <a class="brand" href="#top" aria-label="Michael Xie, back to top">
+                <span class="brand-mark">MX</span>
+                <span class="brand-name">Michael Xie</span>
             </a>
+            <nav aria-label="Primary">
+                <ul class="nav-links">
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#resume">Resume</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+                <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+            </button>
         </div>
-    </div>
+    </header>
+
+    <main id="main">
+        <!-- Hero -->
+        <section class="hero">
+            <canvas class="hero-canvas" aria-hidden="true"></canvas>
+            <div class="hero-content">
+                <p class="eyebrow reveal">Based in New York, NY</p>
+                <h1 class="reveal">Michael Xie</h1>
+                <p class="tagline reveal">Data analyst working with <span class="typed">Python &amp; SQL</span><span class="caret" aria-hidden="true"></span></p>
+                <p class="lede reveal">
+                    I work at NYC's Office of Technology &amp; Innovation on NYC Open Data. Outside of work I like building small tools. My latest is a
+                    Chrome extension that translates YouTube captions.
+                </p>
+                <div class="hero-actions reveal">
+                    <a class="btn btn-primary" href="#projects">See my projects</a>
+                    <a class="btn btn-ghost" href="https://drive.google.com/file/d/1bHy_IXk6MAQnboRh3Zg99TFNO824xFwl/view?usp=sharing" target="_blank" rel="noopener">View resume ↗</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section class="section" id="projects">
+            <div class="section-head reveal">
+                <p class="eyebrow">Selected work</p>
+                <h2>Project highlights</h2>
+            </div>
+
+            <div class="filters reveal" role="group" aria-label="Filter projects">
+                <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+                <button class="chip" type="button" data-filter="javascript" aria-pressed="false">JavaScript</button>
+                <button class="chip" type="button" data-filter="python" aria-pressed="false">Python</button>
+                <button class="chip" type="button" data-filter="viz" aria-pressed="false">Data viz</button>
+            </div>
+
+            <div class="project-grid">
+                <article class="card reveal" data-tags="javascript">
+                    <a class="card-media" href="https://chromewebstore.google.com/detail/caption-translator-for-yo/lopdioikgckpfekchjocojmmmejgngnb" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                        <img src="images/caption-translator.webp" alt="" loading="lazy" width="1192" height="668">
+                        <span class="badge">Published</span>
+                    </a>
+                    <div class="card-body">
+                        <h3><a href="https://chromewebstore.google.com/detail/caption-translator-for-yo/lopdioikgckpfekchjocojmmmejgngnb" target="_blank" rel="noopener">Caption Translator for YouTube™</a></h3>
+                        <p>A Chrome extension that translates YouTube captions live as videos play. Everything runs on-device with Chrome's built-in Translator and Language Detector APIs, with no external servers or tracking.</p>
+                        <ul class="tags" aria-label="Technologies">
+                            <li>JavaScript</li><li>Chrome APIs</li><li>Chrome Web Store</li>
+                        </ul>
+                        <div class="card-links">
+                            <a href="https://chromewebstore.google.com/detail/caption-translator-for-yo/lopdioikgckpfekchjocojmmmejgngnb" target="_blank" rel="noopener">Web Store ↗</a>
+                            <a href="/privacy/caption-translator/">Privacy policy</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card reveal" data-tags="python">
+                    <a class="card-media" href="https://github.com/michaelxie1/Credit_Risk_Analysis" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                        <img src="images/credit-risk.webp" alt="" loading="lazy" width="1200" height="711" style="object-position: 50% 0%;">
+                    </a>
+                    <div class="card-body">
+                        <h3><a href="https://github.com/michaelxie1/Credit_Risk_Analysis" target="_blank" rel="noopener">Credit Risk Analysis</a></h3>
+                        <p>Predicting credit risk on imbalanced LendingClub loan data. I compared oversampling (RandomOverSampler, SMOTE), undersampling (ClusterCentroids), and ensemble models like BalancedRandomForest and EasyEnsemble.</p>
+                        <ul class="tags" aria-label="Technologies">
+                            <li>Python</li><li>scikit-learn</li><li>imbalanced-learn</li>
+                        </ul>
+                        <div class="card-links">
+                            <a href="https://github.com/michaelxie1/Credit_Risk_Analysis" target="_blank" rel="noopener">GitHub ↗</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card reveal" data-tags="javascript viz">
+                    <a class="card-media" href="https://github.com/michaelxie1/Mapping_Earthquakes" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                        <img src="images/mapping-earthquakes.webp" alt="" loading="lazy" width="1200" height="681">
+                    </a>
+                    <div class="card-body">
+                        <h3><a href="https://github.com/michaelxie1/Mapping_Earthquakes" target="_blank" rel="noopener">Mapping Earthquakes</a></h3>
+                        <p>An interactive map of the past week's earthquakes from live USGS GeoJSON data, sized and colored by magnitude, with toggleable tectonic-plate and street, satellite, and dark map layers.</p>
+                        <ul class="tags" aria-label="Technologies">
+                            <li>JavaScript</li><li>Leaflet.js</li><li>GeoJSON</li>
+                        </ul>
+                        <div class="card-links">
+                            <a href="https://github.com/michaelxie1/Mapping_Earthquakes" target="_blank" rel="noopener">GitHub ↗</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card reveal" data-tags="python viz">
+                    <a class="card-media" href="https://github.com/michaelxie1/bikesharing" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                        <img src="images/bikesharing.webp" alt="" loading="lazy" width="1140" height="762">
+                    </a>
+                    <div class="card-body">
+                        <h3><a href="https://github.com/michaelxie1/bikesharing" target="_blank" rel="noopener">Citi Bike Sharing</a></h3>
+                        <p>Exploring a month of NYC Citi Bike trips. I prepared the data in Pandas, then built Tableau dashboards on trip duration, checkout times by hour, and rider demographics.</p>
+                        <ul class="tags" aria-label="Technologies">
+                            <li>Tableau</li><li>Pandas</li><li>Python</li>
+                        </ul>
+                        <div class="card-links">
+                            <a href="https://github.com/michaelxie1/bikesharing" target="_blank" rel="noopener">GitHub ↗</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <p class="empty-note" hidden>No projects match that filter.</p>
+        </section>
+
+        <!-- Resume & experience -->
+        <section class="section" id="resume">
+            <div class="section-head reveal">
+                <p class="eyebrow">Background</p>
+                <h2>Resume &amp; experience</h2>
+            </div>
+
+            <div class="resume-layout">
+                <a class="resume-preview reveal" href="https://drive.google.com/file/d/1bHy_IXk6MAQnboRh3Zg99TFNO824xFwl/view?usp=sharing" target="_blank" rel="noopener">
+                    <img src="images/resume.webp" alt="Preview of Michael Xie's resume" loading="lazy" width="900" height="1069">
+                    <span class="resume-overlay">Open full resume ↗</span>
+                </a>
+
+                <div class="timeline-wrap">
+                    <ol class="timeline">
+                        <li class="reveal">
+                            <span class="when">Nov 2024 – Present</span>
+                            <h3>Data Analyst TEC Fellow</h3>
+                            <p class="org">NYC Office of Technology &amp; Innovation</p>
+                            <p>Python and SQL data-quality checks across NYC Open Data, plus Power BI dashboards tracking overdue updates, stale metadata, and row-count issues across thousands of datasets.</p>
+                        </li>
+                        <li class="reveal">
+                            <span class="when">Jun 2022 – Oct 2024</span>
+                            <h3>Data Analyst Intern</h3>
+                            <p class="org">Haystack</p>
+                            <p>Built a fuzzy-matching brand standardization algorithm over 1M+ products and an NLTK script to break down 10,000+ catalog entries.</p>
+                        </li>
+                        <li class="reveal">
+                            <span class="when">May 2023 – Oct 2024</span>
+                            <h3>Data Analyst Intern</h3>
+                            <p class="org">Mango Mentors</p>
+                            <p>Helped ship sign-in for a React mentorship platform and automated outreach with a Python Gmail API bot.</p>
+                        </li>
+                        <li class="reveal">
+                            <span class="when">Feb 2024</span>
+                            <h3>B.A. Computer Science</h3>
+                            <p class="org">Hunter College (CUNY)</p>
+                            <p>Plus the Columbia Engineering Data Analytics Boot Camp (2021–2022).</p>
+                        </li>
+                    </ol>
+
+                    <ul class="skills reveal" aria-label="Skills">
+                        <li>Python</li><li>SQL</li><li>Power BI</li><li>DAX</li><li>Pandas</li>
+                        <li>scikit-learn</li><li>Tableau</li><li>PostgreSQL</li><li>MongoDB</li>
+                        <li>JavaScript</li><li>Excel / VBA</li><li>Git</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="section contact" id="contact">
+            <div class="contact-card reveal">
+                <p class="eyebrow">Contact</p>
+                <h2>Let's talk.</h2>
+                <p>I'm open to data and analytics roles and happy to chat about any of these projects.</p>
+
+                <div class="email-row">
+                    <a class="email-link" href="mailto:michael.xie410@gmail.com">michael.xie410@gmail.com</a>
+                    <button class="copy-btn" type="button" data-copy="michael.xie410@gmail.com">
+                        <span class="copy-label">Copy</span>
+                    </button>
+                </div>
+
+                <div class="socials">
+                    <a class="social" href="https://www.linkedin.com/in/michaelxie0/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a class="social" href="https://github.com/michaelxie1" target="_blank" rel="noopener" aria-label="GitHub">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2.02c-3.34.72-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.7.82.57A12 12 0 0 0 12 .3"/></svg>
+                        <span>GitHub</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© <span class="year">2026</span> Michael Xie</p>
+        <p><a href="/privacy/caption-translator/">Caption Translator Privacy Policy</a></p>
+    </footer>
+
     <script src="script.js"></script>
 </body>
 </html>
