@@ -11,7 +11,7 @@ My personal portfolio site: data and web projects, resume and contact informatio
 | **Caption Translator for YouTube™** | Chrome extension that translates YouTube captions live, entirely on-device | [Chrome Web Store](https://chromewebstore.google.com/detail/caption-translator-for-yo/lopdioikgckpfekchjocojmmmejgngnb) |
 | **Credit Risk Analysis** | Supervised machine learning on imbalanced LendingClub loan data, including a leakage-safe re-evaluation | [GitHub](https://github.com/michaelxie1/Credit_Risk_Analysis) |
 | **Mapping Earthquakes** | Interactive map of the past week's earthquakes from live USGS data, with tectonic plate boundaries | [Live demo](https://michaelxie1.github.io/Mapping_Earthquakes/Earthquake_Challenge/) · [GitHub](https://github.com/michaelxie1/Mapping_Earthquakes) |
-| **Citi Bike Sharing** | Analysis of 2.3 million NYC bike trips, prepared in pandas and visualised in Tableau | [Tableau dashboard](https://public.tableau.com/app/profile/michael.xie/viz/CheckoutTimesforUsers_16380444871620/CitiBikeDataAnalysisChallenge) · [GitHub](https://github.com/michaelxie1/bikesharing) |
+| **Citi Bike Sharing** | Analysis of 2.3 million NYC bike trips, prepared in pandas and visualised in Tableau | [Tableau dashboard](https://public.tableau.com/app/profile/michael.xie/viz/CitiBikeNYCAugust2019Analysis/CitiBikeDataAnalysisChallenge) · [GitHub](https://github.com/michaelxie1/bikesharing) |
 
 ## About the site
 
