@@ -93,7 +93,7 @@
 
   /* ---------- Typing effect in the headline ---------- */
   var typed = document.querySelector(".typed");
-  var phrases = ["Python & SQL", "Power BI", "NYC Open Data", "Chrome extensions"];
+  var phrases = ["Python & SQL", "Power BI", "NYC Open Data", "AI tools", "Chrome extensions"];
 
   if (typed && !reduceMotion) {
     var p = 0;
